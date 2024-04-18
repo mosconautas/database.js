@@ -50,15 +50,15 @@ export interface IFindPageRepository<T = object> {
     paginate(filter?: FilterPage<T>): Promise<Page<T>>;
 }
 
-export interface ICreateRepository<T extends { id: string | number }> {
+export interface ICreateRepository<T = object> {
     create(entity: T, context?: any): Promise<{ created: boolean; entity: T }>;
 }
 
-export interface IUpdateRepository<T extends { id: string | number }> {
+export interface IUpdateRepository<T = object> {
     update(entity: T, context?: any): Promise<{ updated: boolean; entity: T }>;
 }
 
-export interface IDeleteRepository<T> {
+export interface IDeleteRepository<T = object> {
     delete(entity: T, context?: any): Promise<{ deleted: boolean; entity: T }>;
 }
 
@@ -67,7 +67,7 @@ export interface IDeleteByIdRepository {
     deleteById(ids: Array<string | number>): Promise<boolean[]>;
 }
 
-export interface IWriteRepository<T extends { id: string | number }>
+export interface IWriteRepository<T>
     extends ICreateRepository<T>,
         IUpdateRepository<T>,
         IDeleteRepository<T>,
@@ -79,4 +79,4 @@ export interface IReadRepository<T = object>
         IFindByIdRepository<T>,
         IFindPageRepository<T> {}
 
-export interface IRepository<T extends { id: string | number }> extends IReadRepository<T>, IWriteRepository<T> {}
+export interface IRepository<T> extends IReadRepository<T>, IWriteRepository<T> {}

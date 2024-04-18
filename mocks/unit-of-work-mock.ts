@@ -1,5 +1,5 @@
 import { JestMock } from "@mosconautas/test";
-import type { IUnitOfWorkCommiter, IUnitOfWorkInitializer, IUnitOfWorkRollbacker } from "../dist/types";
+import type { IUnitOfWorkCommiter, IUnitOfWorkInitializer, IUnitOfWorkRollbacker } from "../src";
 
 export class UnitOfWorkCommiterMock extends JestMock implements IUnitOfWorkCommiter {
     public get commit() {

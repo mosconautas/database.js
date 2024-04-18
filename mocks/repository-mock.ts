@@ -1,5 +1,5 @@
 import { JestMock } from "@mosconautas/test";
-import {
+import type {
     ICreateRepository,
     IDeleteByIdRepository,
     IDeleteRepository,
