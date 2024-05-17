@@ -1,11 +1,11 @@
 import { JestMock } from "@mosconautas/test";
 import type {
-    ICreateRepository,
     IDeleteByIdRepository,
     IDeleteRepository,
     IFindOneRepository,
     IFindPageRepository,
     IFindRepository,
+    IInsertRepository,
     IUpdateRepository,
 } from "../src";
 
@@ -27,7 +27,7 @@ export class FindPageRepositoryMock extends JestMock implements IFindPageReposit
     }
 }
 
-export class CreateRepositoryMock<T extends { id: string | number }> extends JestMock implements ICreateRepository<T> {
+export class CreateRepositoryMock<T extends { id: string | number }> extends JestMock implements IInsertRepository<T> {
     public get create() {
         return this.that;
     }
