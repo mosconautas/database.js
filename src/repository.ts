@@ -1,3 +1,15 @@
+export type Primitive = string | number | boolean | bigint | symbol | null | undefined;
+export type NestedKeyOf<T> = T extends Primitive
+    ? never
+    : T extends Array<infer U>
+    ? NestedKeyOf<U>
+    : {
+          [K in keyof T & string]:
+              | K
+              | (NestedKeyOf<T[K]> extends infer P ? (P extends string ? `${K}.${P}` : never) : never);
+      }[keyof T & string];
+
+export type Operators = "or" | "||" | "and" | "&&";
 export type Conditions =
     | "="
     | "=="
@@ -11,12 +23,12 @@ export type Conditions =
     | "contains"
     | "not-contains"
     | "like";
-export type Where<K> = [K, Conditions, any][];
-export type OrderBy<K> = [K, "asc" | "desc"][];
+export type Where<T> = Array<[NestedKeyOf<T>, Conditions, any] | Operators>;
+export type OrderBy<T> = [NestedKeyOf<T>, "asc" | "desc"][];
 
 export interface Filter<T> {
-    where?: Where<keyof T>;
-    orderBy?: OrderBy<keyof T>;
+    where?: Where<T>;
+    orderBy?: OrderBy<T>;
 }
 
 export interface FilterMany<T> extends Filter<T> {
@@ -39,12 +51,12 @@ export interface IFindRepository<T = object> {
 }
 
 export interface ICursorRepository<T = object> {
-    cursor(filter?: Filter<T> & { where: Where<keyof T> }): AsyncGenerator<T>;
+    cursor(filter?: Filter<T> & { where: Where<T> }): AsyncGenerator<T>;
     cursor(filter?: FilterMany<T>): AsyncGenerator<T[]>;
 }
 
 export interface IFindOneRepository<T = object> {
-    findOne(filter: Filter<T> & { where: Where<keyof T> }): Promise<T | null>;
+    findOne(filter: Filter<T> & { where: Where<T> }): Promise<T | null>;
 }
 
 export interface IFindByIdRepository<T = object> {
