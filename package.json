@@ -1,6 +1,6 @@
 {
     "name": "@mosconautas/database",
-    "version": "0.0.1-alpha.2",
+    "version": "0.0.1-alpha.4",
     "main": "src/index.ts",
     "types": "src/index.ts",
     "keywords": [],
@@ -31,9 +31,9 @@
     "dependencies": {
         "@mosconautas/caching": "^0.0.1-alpha.0",
         "@mosconautas/coercion": "^0.0.1-alpha.0",
-        "@mosconautas/data": "^0.0.1-alpha.2",
+        "@mosconautas/data": "^0.0.1-alpha.3",
         "@mosconautas/test": "^0.0.1-alpha.1",
-        "@mosconautas/text": "^0.0.1-alpha.1",
+        "@mosconautas/text": "^0.0.1-alpha.2",
         "@mosconautas/time": "^0.0.1-alpha.2",
         "@mosconautas/types": "^0.0.1-alpha.3"
     }
