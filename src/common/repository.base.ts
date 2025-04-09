@@ -3,7 +3,7 @@ import { DateTimeFns } from "@mosconautas/time";
 import { Filter, FilterMany, FilterPage, ICursorRepository, IFindPageRepository, Page, Where } from "../repository";
 
 export abstract class RepositoryBase<T extends object, S extends object = any>
-    implements ICursorRepository<T>, IFindPageRepository<T>
+    implements ICursorRepository<T>, IFindPageRepository<T>, IMapper<T, S>
 {
     constructor(protected readonly _mapper: IMapper<T, S> & IMapperWrapper<T, S>) {}
 
@@ -32,7 +32,15 @@ export abstract class RepositoryBase<T extends object, S extends object = any>
         }
     }
 
-    protected _toEntity(schema: S, context?: object): T | Promise<T> {
+    public async toJSON(entity: T, context?: object): Promise<S> {
+        return this._mapper.toJSON(entity, context);
+    }
+
+    public async toEntity(schema: S, context?: object): Promise<T> {
+        return this._mapper.toEntity(schema, context);
+    }
+
+    protected async _toEntity(schema: S, context?: object): Promise<T> {
         return this._mapper.toEntity(schema, context);
     }
 
