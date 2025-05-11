@@ -72,18 +72,22 @@ export interface IFindPageRepository<T = object> {
 
 export interface IInsertRepository<T = object> {
     insert(entity: T, context?: any): Promise<{ inserted: boolean; entity: T }>;
+    insert(entities: T[], context?: any): Promise<{ inserted: boolean; entity: T }[]>;
 }
 
 export interface IUpdateRepository<T = object> {
     update(entity: T, context?: any): Promise<{ updated: boolean; entity: T }>;
+    update(entities: T[], context?: any): Promise<{ updated: boolean; entity: T }[]>;
 }
 
 export interface ISaveRepository<T = object> {
     save(entity: T, context?: any): Promise<{ saved: boolean; entity: T }>;
+    save(entities: T[], context?: any): Promise<{ saved: boolean; entity: T }[]>;
 }
 
 export interface IDeleteRepository<T = object> {
     delete(entity: T, context?: any): Promise<{ deleted: boolean; entity: T }>;
+    delete(entities: T[], context?: any): Promise<{ deleted: boolean; entity: T }[]>;
 }
 
 export interface IDeleteByIdRepository {
