@@ -28,7 +28,7 @@ export class FindPageRepositoryMock extends JestMock implements IFindPageReposit
 }
 
 export class CreateRepositoryMock<T extends { id: string | number }> extends JestMock implements IInsertRepository<T> {
-    public get create() {
+    public get insert() {
         return this.that;
     }
 }

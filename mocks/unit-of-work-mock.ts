@@ -1,22 +1,42 @@
 import { JestMock } from "@mosconautas/test";
-import type { IUnitOfWorkCommiter, IUnitOfWorkInitializer, IUnitOfWorkRollbacker } from "../src";
+import type {
+    IUnitOfWorkCanceler,
+    IUnitOfWorkCommitter,
+    IUnitOfWorkFactory,
+    IUnitOfWorkInitializer,
+    IUnitOfWorkRollback,
+} from "../src";
 
-export class UnitOfWorkCommiterMock extends JestMock implements IUnitOfWorkCommiter {
+export class UnitOfWorkInitializerMock<T> extends JestMock implements IUnitOfWorkInitializer<T> {
+    public isInitialized = false;
+
+    public get initialize() {
+        return this.that.mockImplementation(() => {
+            this.isInitialized = true;
+        });
+    }
+}
+
+export class UnitOfWorkFactoryMock<T> extends JestMock implements IUnitOfWorkFactory<T> {
+    public get make() {
+        return this.that;
+    }
+}
+
+export class UnitOfWorkCommiterMock extends JestMock implements IUnitOfWorkCommitter {
     public get commit() {
         return this.that;
     }
 }
 
-export class UnitOfWorkRollbackerMock extends JestMock implements IUnitOfWorkRollbacker {
+export class UnitOfWorkRollbackMock extends JestMock implements IUnitOfWorkRollback {
     public get rollback() {
         return this.that;
     }
 }
 
-export class UnitOfWorkInitializerMock extends JestMock implements IUnitOfWorkInitializer {
-    public isInitialized = false;
-
-    public get initialize() {
+export class UnitOfWorkCancelerMock extends JestMock implements IUnitOfWorkCanceler {
+    public get cancel() {
         return this.that;
     }
 }
