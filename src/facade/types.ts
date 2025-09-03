@@ -13,6 +13,7 @@ export type ComparisonOperator =
     | "match"
     | "is-null"
     | "contains"
+    | "intersects"
     | "between";
 
 export type Predicate<T> = Array<[NestedKeyOf<T>, ComparisonOperator, any] | Bools>;
