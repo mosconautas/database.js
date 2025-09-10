@@ -14,80 +14,113 @@ export class RepositoryCaching<T extends object, S extends object = any>
     }
 
     public find(_?: FilterMany<T> | undefined): Promise<T[]> {
-        const method = `${this._repository.constructor.name}.find`;
-        const key = `${method}:${JSON.stringify(arguments)}`;
+        const key = `${this._repository.constructor.name}:find:${JSON.stringify(arguments[0] ?? {})}`;
 
-        return this._caching.wrap(key, () =>
-            this._repository.find.call<any, any[], any>(this._repository, ...arguments)
+        return this._caching.wrap(
+            key,
+            () => this._repository.find.call<any, any[], any>(this._repository, ...arguments),
+            { timeToLiveInSeconds: 300 }
         );
     }
 
-    public async findOne(_: Filter<T> & { where: Predicate<T> }): Promise<T | null> {
-        const method = `${this._repository.constructor.name}.findOne`;
-        const key = `${method}:${JSON.stringify(arguments)}`;
+    public findOne(_: Filter<T> & { where: Predicate<T> }): Promise<T | null> {
+        const key = `${this._repository.constructor.name}:findOne:${JSON.stringify(arguments[0] ?? {})}`;
 
-        return this._caching.wrap(key, () =>
-            this._repository.findOne.call<any, any[], any>(this._repository, ...arguments)
+        return this._caching.wrap(
+            key,
+            () => this._repository.findOne.call<any, any[], any>(this._repository, ...arguments),
+            { timeToLiveInSeconds: 300 }
         );
     }
 
     public async findById(id: string | number): Promise<T | null>;
     public async findById(ids: Array<string | number>): Promise<T[]>;
     public async findById(): Promise<T[] | T | null> {
-        const method = `${this._repository.constructor.name}.findById`;
-        const key = `${method}:${JSON.stringify(arguments)}`;
+        if (Array.isArray(arguments[0])) {
+            const entities = await Promise.all(arguments[0].map((id: string | number) => this.findById(id)));
+
+            return entities.filter((entity) => entity !== null) as T[];
+        }
+
+        const key = `${this._repository.constructor.name}:${arguments[0]}`;
 
         return this._caching.wrap(key, () =>
             this._repository.findById.call<any, any[], any>(this._repository, ...arguments)
         );
     }
 
-    public async paginate(): Promise<Page<T>> {
-        const method = `${this._repository.constructor.name}.paginate`;
-        const key = `${method}:${JSON.stringify(arguments)}`;
+    public paginate(): Promise<Page<T>> {
+        const key = `${this._repository.constructor.name}:paginate:${JSON.stringify(arguments[0] ?? {})}`;
 
-        return this._caching.wrap(key, () =>
-            this._repository.paginate.call<any, any[], any>(this._repository, ...arguments)
+        return this._caching.wrap(
+            key,
+            () => this._repository.paginate.call<any, any[], any>(this._repository, ...arguments),
+            { timeToLiveInSeconds: 300 }
         );
     }
 
     public async insert(entity: T, context?: any): Promise<{ inserted: boolean; entity: T }>;
     public async insert(entities: T[], context?: any): Promise<{ inserted: boolean; entity: T }[]>;
     public async insert(): Promise<{ inserted: boolean; entity: T } | { inserted: boolean; entity: T }[]> {
+        if (Array.isArray(arguments[0])) {
+            return await Promise.all(arguments[0].map((entity: T) => this.insert(entity)));
+        }
+
+        const id = arguments[0].id;
         return this._caching
-            .clear()
+            .set(`${this._repository.constructor.name}:${id}`, arguments[0])
             .then(() => this._repository.insert.call<any, any[], any>(this._repository, ...arguments));
     }
 
     public async update(entity: T, context?: any): Promise<{ updated: boolean; entity: T }>;
     public async update(entities: T[], context?: any): Promise<{ updated: boolean; entity: T }[]>;
     public async update(): Promise<{ updated: boolean; entity: T } | { updated: boolean; entity: T }[]> {
+        if (Array.isArray(arguments[0])) {
+            return Promise.all(arguments[0].map((entity: T) => this.update(entity)));
+        }
+
+        const id = arguments[0].id;
         return this._caching
-            .clear()
+            .set(`${this._repository.constructor.name}:${id}`, arguments[0])
             .then(() => this._repository.update.call<any, any[], any>(this._repository, ...arguments));
     }
 
     public async delete(entity: T, context?: any): Promise<{ deleted: boolean; entity: T }>;
     public async delete(entities: T[], context?: any): Promise<{ deleted: boolean; entity: T }[]>;
     public async delete(): Promise<{ deleted: boolean; entity: T } | { deleted: boolean; entity: T }[]> {
+        if (Array.isArray(arguments[0])) {
+            return Promise.all(arguments[0].map((entity: T) => this.delete(entity)));
+        }
+
+        const id = arguments[0].id;
         return this._caching
-            .clear()
+            .delete(`${this._repository.constructor.name}:${id}`)
             .then(() => this._repository.delete.call<any, any[], any>(this._repository, ...arguments));
     }
 
     public async save(entity: T, context?: any): Promise<{ saved: boolean; entity: T }>;
     public async save(entities: T[], context?: any): Promise<{ saved: boolean; entity: T }[]>;
     public async save(): Promise<{ saved: boolean; entity: T } | { saved: boolean; entity: T }[]> {
+        if (Array.isArray(arguments[0])) {
+            return Promise.all(arguments[0].map((entity: T) => this.save(entity)));
+        }
+
+        const id = arguments[0].id;
         return this._caching
-            .clear()
+            .set(`${this._repository.constructor.name}:${id}`, arguments[0])
             .then(() => this._repository.save.call<any, any[], any>(this._repository, ...arguments));
     }
 
     public async deleteById(id: string | number): Promise<boolean>;
     public async deleteById(ids: Array<string | number>): Promise<boolean[]>;
     public async deleteById(): Promise<boolean | boolean[]> {
+        if (Array.isArray(arguments[0])) {
+            return Promise.all(arguments[0].map((id: string | number) => this.deleteById(id)));
+        }
+
+        const id = arguments[0];
         return this._caching
-            .clear()
+            .delete(`${this._repository.constructor.name}:${id}`)
             .then(() => this._repository.deleteById.call<any, any[], any>(this._repository, ...arguments));
     }
 }

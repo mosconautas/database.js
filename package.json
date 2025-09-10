@@ -21,7 +21,8 @@
         "format": "npx @biomejs/biome format --write ."
     },
     "devDependencies": {
-        "@swc/jest": "^0.2.27",
+        "@swc/core": "^1.13.5",
+        "@swc/jest": "^0.2.39",
         "@types/jest": "^29.5.6",
         "@types/node": "^20.4.4",
         "jest": "^29.7.0",
@@ -29,9 +30,10 @@
         "typescript": "^5.1.6"
     },
     "dependencies": {
-        "@mosconautas/caching": "^0.0.1-alpha.0",
+        "@mosconautas/caching": "^0.0.1-alpha.2",
         "@mosconautas/coercion": "^0.0.1-alpha.0",
         "@mosconautas/data": "^0.0.1-alpha.4",
+        "@mosconautas/database": "^0.0.1-alpha.8",
         "@mosconautas/test": "^0.0.1-alpha.1",
         "@mosconautas/text": "^0.0.1-alpha.2",
         "@mosconautas/time": "^0.0.1-alpha.2",
