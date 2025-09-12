@@ -85,17 +85,8 @@ export class RepositoryCaching<T extends object, S extends object = any>
             .then(() => this._repository.update.call<any, any[], any>(this._repository, ...arguments));
     }
 
-    public async delete(entity: T, context?: any): Promise<{ deleted: boolean; entity: T }>;
-    public async delete(entities: T[], context?: any): Promise<{ deleted: boolean; entity: T }[]>;
-    public async delete(): Promise<{ deleted: boolean; entity: T } | { deleted: boolean; entity: T }[]> {
-        if (Array.isArray(arguments[0])) {
-            return Promise.all(arguments[0].map((entity: T) => this.delete(entity)));
-        }
-
-        const id = arguments[0].id;
-        return this._caching
-            .delete(`${this._repository.constructor.name}:${id}`)
-            .then(() => this._repository.delete.call<any, any[], any>(this._repository, ...arguments));
+    public async delete(predicate: Predicate<T>): Promise<{ total: number }> {
+        return this._repository.delete.call<any, any[], any>(this._repository, ...arguments);
     }
 
     public async save(entity: T, context?: any): Promise<{ saved: boolean; entity: T }>;

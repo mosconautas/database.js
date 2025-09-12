@@ -38,8 +38,7 @@ export interface ISaveRepository<T = object> {
 }
 
 export interface IDeleteRepository<T = object> {
-    delete(entity: T, context?: any): Promise<{ deleted: boolean; entity: T }>;
-    delete(entities: T[], context?: any): Promise<{ deleted: boolean; entity: T }[]>;
+    delete(predicate: Predicate<T>): Promise<{ total: number }>;
 }
 
 export interface IDeleteByIdRepository {
