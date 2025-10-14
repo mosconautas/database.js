@@ -1,7 +1,9 @@
 import { JestMock } from "@mosconautas/test";
 import type {
+    ICursorRepository,
     IDeleteByIdRepository,
     IDeleteRepository,
+    IFindByIdRepository,
     IFindOneRepository,
     IFindPageRepository,
     IFindRepository,
@@ -17,6 +19,19 @@ export class FindRepositoryMock extends JestMock implements IFindRepository {
 
 export class FindOneRepositoryMock extends JestMock implements IFindOneRepository {
     public get findOne() {
+        return this.that;
+    }
+}
+
+
+export class FindByIdRepositoryMock extends JestMock implements IFindByIdRepository {
+    public get findById() {
+        return this.that;
+    }
+}
+
+export class CursorRepositoryMock extends JestMock implements ICursorRepository {
+    public get cursor() {
         return this.that;
     }
 }
