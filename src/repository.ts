@@ -1,4 +1,4 @@
-import { Filter, FilterMany, FilterPage, Page, Predicate } from "./facade";
+import { Filter, FilterMany, FilterPage, MatchKeysAndValues, Page, Predicate } from "./facade";
 
 export interface IFindRepository<T = object> {
     find(filter?: FilterMany<T>): Promise<T[]>;
@@ -32,6 +32,14 @@ export interface IUpdateRepository<T = object> {
     update(entities: T[], context?: any): Promise<{ updated: boolean; entity: T }[]>;
 }
 
+export interface ISetRepository<T = object> {
+    set(
+        predicate: Predicate<T>,
+        schema: MatchKeysAndValues<T>,
+        context?: any,
+    ): Promise<{ updated: boolean; total: number }>;
+}
+
 export interface ISaveRepository<T = object> {
     save(entity: T, context?: any): Promise<{ saved: boolean; entity: T }>;
     save(entities: T[], context?: any): Promise<{ saved: boolean; entity: T }[]>;
@@ -47,14 +55,17 @@ export interface IDeleteByIdRepository {
 }
 
 export interface IWriteRepository<T>
-    extends IInsertRepository<T>,
+    extends
+        IInsertRepository<T>,
         IUpdateRepository<T>,
         IDeleteRepository<T>,
         ISaveRepository<T>,
+        ISetRepository<T>,
         IDeleteByIdRepository {}
 
 export interface IReadRepository<T = object>
-    extends IFindRepository<T>,
+    extends
+        IFindRepository<T>,
         ICursorRepository<T>,
         IFindOneRepository<T>,
         IFindByIdRepository<T>,

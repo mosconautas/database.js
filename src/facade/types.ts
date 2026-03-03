@@ -1,4 +1,4 @@
-import { NestedKeyOf } from "@mosconautas/types";
+import { NestedKeyOf, Primitive } from "@mosconautas/types";
 
 export type Bools = "or" | "||" | "and" | "&&" | "not" | "!";
 export type ComparisonOperator =
@@ -18,6 +18,7 @@ export type ComparisonOperator =
 
 export type Predicate<T> = Array<[NestedKeyOf<T>, ComparisonOperator, any] | Bools>;
 export type Sort<T> = Array<NestedKeyOf<T> | [NestedKeyOf<T>, "asc" | "desc"]>;
+export type MatchKeysAndValues<T> = { [key in NestedKeyOf<T>]?: Primitive | Date };
 
 export interface Filter<T> {
     where?: Predicate<T>;

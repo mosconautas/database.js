@@ -1,6 +1,6 @@
 import { IMapper, IMapperWrapper } from "@mosconautas/data";
 import { DateTimeFns } from "@mosconautas/time";
-import { Filter, FilterMany, FilterPage, Page, Predicate } from "../facade";
+import { Filter, FilterMany, FilterPage, MatchKeysAndValues, Page, Predicate } from "../facade";
 import { ICursorRepository, IFindPageRepository, IWriteRepository } from "../repository";
 
 export abstract class RepositoryBase<T extends object, S extends object = any>
@@ -26,7 +26,7 @@ export abstract class RepositoryBase<T extends object, S extends object = any>
                 }
             }
 
-            const pageSize = filter ? Reflect.get(filter, "pageSize") ?? 50 : 50;
+            const pageSize = filter ? (Reflect.get(filter, "pageSize") ?? 50) : 50;
             if (data.length !== pageSize) {
                 break;
             }
@@ -38,6 +38,12 @@ export abstract class RepositoryBase<T extends object, S extends object = any>
 
     public abstract update(entity: T, context?: any): Promise<{ updated: boolean; entity: T }>;
     public abstract update(entities: T[], context?: any): Promise<{ updated: boolean; entity: T }[]>;
+
+    public abstract set(
+        predicate: Predicate<T>,
+        schema: MatchKeysAndValues<T>,
+        context?: any,
+    ): Promise<{ updated: boolean; total: number }>;
 
     public abstract delete(predicate: Predicate<T>): Promise<{ total: number }>;
 
@@ -74,7 +80,7 @@ export abstract class RepositoryBase<T extends object, S extends object = any>
     }
 
     protected _resolvePageSize(filter?: FilterPage<T>) {
-        const pageSize = Number.isNaN(filter?.pageSize) ? 50 : filter?.pageSize ?? 50;
+        const pageSize = Number.isNaN(filter?.pageSize) ? 50 : (filter?.pageSize ?? 50);
 
         if (filter?.ignoreMaxResult) {
             return pageSize;

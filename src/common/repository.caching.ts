@@ -1,7 +1,7 @@
 import { ICaching } from "@mosconautas/caching";
 import { makeMapper } from "@mosconautas/data";
 import { CamelCaseConverter } from "@mosconautas/text";
-import { Filter, FilterMany, Page, Predicate } from "../facade";
+import { Filter, FilterMany, MatchKeysAndValues, Page, Predicate } from "../facade";
 import { IRepository } from "../repository";
 import { RepositoryBase } from "./repository.base";
 
@@ -9,7 +9,10 @@ export class RepositoryCaching<T extends object, S extends object = any>
     extends RepositoryBase<T, S>
     implements IRepository<T>
 {
-    constructor(private readonly _caching: ICaching, private readonly _repository: IRepository<T>) {
+    constructor(
+        private readonly _caching: ICaching,
+        private readonly _repository: IRepository<T>,
+    ) {
         super(makeMapper(CamelCaseConverter));
     }
 
@@ -19,7 +22,7 @@ export class RepositoryCaching<T extends object, S extends object = any>
         return this._caching.wrap(
             key,
             () => this._repository.find.call<any, any[], any>(this._repository, ...arguments),
-            { timeToLiveInSeconds: 300 }
+            { timeToLiveInSeconds: 300 },
         );
     }
 
@@ -29,7 +32,7 @@ export class RepositoryCaching<T extends object, S extends object = any>
         return this._caching.wrap(
             key,
             () => this._repository.findOne.call<any, any[], any>(this._repository, ...arguments),
-            { timeToLiveInSeconds: 300 }
+            { timeToLiveInSeconds: 300 },
         );
     }
 
@@ -45,7 +48,7 @@ export class RepositoryCaching<T extends object, S extends object = any>
         const key = `${this._repository.constructor.name}:${arguments[0]}`;
 
         return this._caching.wrap(key, () =>
-            this._repository.findById.call<any, any[], any>(this._repository, ...arguments)
+            this._repository.findById.call<any, any[], any>(this._repository, ...arguments),
         );
     }
 
@@ -55,7 +58,7 @@ export class RepositoryCaching<T extends object, S extends object = any>
         return this._caching.wrap(
             key,
             () => this._repository.paginate.call<any, any[], any>(this._repository, ...arguments),
-            { timeToLiveInSeconds: 300 }
+            { timeToLiveInSeconds: 300 },
         );
     }
 
@@ -83,6 +86,14 @@ export class RepositoryCaching<T extends object, S extends object = any>
         return this._caching
             .set(`${this._repository.constructor.name}:${id}`, arguments[0])
             .then(() => this._repository.update.call<any, any[], any>(this._repository, ...arguments));
+    }
+
+    public async set(
+        predicate: Predicate<T>,
+        schema: MatchKeysAndValues<T>,
+        context?: any,
+    ): Promise<{ updated: boolean; total: number }> {
+        return this._repository.set.call<any, any[], any>(this._repository, ...arguments);
     }
 
     public async delete(predicate: Predicate<T>): Promise<{ total: number }> {
