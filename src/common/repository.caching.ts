@@ -85,6 +85,10 @@ export class RepositoryCaching<T extends object, S extends object = any>
             .then(() => this._repository.update.call<any, any[], any>(this._repository, ...arguments));
     }
 
+    public async set(predicate: Predicate<T>, schema: Partial<T>, context?: any): Promise<{ updated: boolean; total: number }> {
+        return this._repository.set.call<any, any[], any>(this._repository, ...arguments);
+    }
+
     public async delete(predicate: Predicate<T>): Promise<{ total: number }> {
         return this._repository.delete.call<any, any[], any>(this._repository, ...arguments);
     }

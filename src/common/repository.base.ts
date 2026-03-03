@@ -39,6 +39,8 @@ export abstract class RepositoryBase<T extends object, S extends object = any>
     public abstract update(entity: T, context?: any): Promise<{ updated: boolean; entity: T }>;
     public abstract update(entities: T[], context?: any): Promise<{ updated: boolean; entity: T }[]>;
 
+    public abstract set(predicate: Predicate<T>, schema: Partial<T>, context?: any): Promise<{ updated: boolean; total: number }>;
+
     public abstract delete(predicate: Predicate<T>): Promise<{ total: number }>;
 
     public abstract save(entity: T, context?: any): Promise<{ saved: boolean; entity: T }>;
