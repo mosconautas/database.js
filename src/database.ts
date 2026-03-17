@@ -1,13 +1,10 @@
-export interface IDb<Client = any, Settings = any> extends IDatabase<Client, Settings> {}
+export interface IDatabase<TDriver = unknown, TSettings = unknown>
+    extends IDatabaseGetter<TDriver>, IDatabaseConfiguration<TSettings> {}
 
-export interface IDatabase<Client = any, Settings = any>
-    extends IDatabaseGetter<Client>,
-        IDatabaseInitializer<Settings> {}
-
-export interface IDatabaseGetter<T> {
-    get client(): T;
+export interface IDatabaseGetter<TDriver> {
+    get driver(): TDriver;
 }
 
-export interface IDatabaseInitializer<T = any> {
-    initialize(settings: T): Promise<void>;
+export interface IDatabaseConfiguration<TSettings = any> {
+    config(settings: TSettings): Promise<void>;
 }
