@@ -16,28 +16,28 @@ export type ComparisonOperator =
     | "intersects"
     | "between";
 
-export type Predicate<T> = Array<[NestedKeyOf<T>, ComparisonOperator, any] | Bools>;
-export type Sort<T> = Array<NestedKeyOf<T> | [NestedKeyOf<T>, "asc" | "desc"]>;
+export type Predicate<TEntity> = Array<[NestedKeyOf<TEntity>, ComparisonOperator, any] | Bools>;
+export type Sort<TEntity> = Array<NestedKeyOf<TEntity> | [NestedKeyOf<TEntity>, "asc" | "desc"]>;
 export type MatchKeysAndValues<T> = { [key in NestedKeyOf<T>]?: Primitive | Date };
 
-export interface Filter<T> {
-    where?: Predicate<T>;
-    orderBy?: Sort<T>;
+export interface Filter<TEntity> {
+    where?: Predicate<TEntity>;
+    orderBy?: Sort<TEntity>;
 }
 
-export interface FilterMany<T> extends Filter<T> {
+export interface FilterMany<TEntity> extends Filter<TEntity> {
     /** @description max result is 100 or ignoreMaxResult: true */
     pageSize?: number;
     ignoreMaxResult?: boolean;
 }
 
-export interface FilterPage<T> extends FilterMany<T> {
+export interface FilterPage<TEntity> extends FilterMany<TEntity> {
     page?: number;
     pageToken?: string;
+    direction?: "next" | "back";
 }
 
-export interface Page<T> {
-    data: T[];
-    total: number;
-    pageToken?: string;
+export interface Context {
+    merge?: boolean;
+    isCreate?: boolean;
 }
