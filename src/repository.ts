@@ -22,6 +22,10 @@ export interface IFindPageRepository<T = object> {
     paginate(filter?: FilterPage<T>): Promise<Page<T>>;
 }
 
+export interface ICountRepository<T> {
+    count(filter?: Filter<T>): Promise<number>;
+}
+
 export interface IInsertRepository<T = object> {
     insert(entity: T, context?: any): Promise<{ inserted: boolean; entity: T }>;
     insert(entities: T[], context?: any): Promise<{ inserted: boolean; entity: T }[]>;
@@ -66,6 +70,7 @@ export interface IWriteRepository<T>
 export interface IReadRepository<T = object>
     extends
         IFindRepository<T>,
+        ICountRepository<T>,
         ICursorRepository<T>,
         IFindOneRepository<T>,
         IFindByIdRepository<T>,

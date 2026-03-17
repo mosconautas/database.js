@@ -62,6 +62,16 @@ export class RepositoryCaching<T extends object, S extends object = any>
         );
     }
 
+    public count(_: Filter<T>): Promise<number> {
+        const key = `${this._repository.constructor.name}:count:${JSON.stringify(arguments[0] ?? {})}`;
+
+        return this._caching.wrap(
+            key,
+            () => this._repository.count.call<any, any[], any>(this._repository, ...arguments),
+            { timeToLiveInSeconds: 300 },
+        );
+    }
+
     public async insert(entity: T, context?: any): Promise<{ inserted: boolean; entity: T }>;
     public async insert(entities: T[], context?: any): Promise<{ inserted: boolean; entity: T }[]>;
     public async insert(): Promise<{ inserted: boolean; entity: T } | { inserted: boolean; entity: T }[]> {
