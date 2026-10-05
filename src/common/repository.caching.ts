@@ -77,7 +77,9 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async insert(entities: TEntity[], context?: Context): Promise<TEntity[]>;
     public async insert(): Promise<TEntity | TEntity[]> {
         if (Array.isArray(arguments[0])) {
-            return await Promise.all(arguments[0].map((entity: TEntity) => this.insert(entity, arguments[1])));
+            return await this.insert(arguments[0], arguments[1]).then((entities) =>
+                Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
+            );
         }
 
         const id = arguments[0].id;
@@ -90,7 +92,9 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async update(entities: TEntity[], context?: Context): Promise<TEntity[]>;
     public async update(): Promise<TEntity | TEntity[]> {
         if (Array.isArray(arguments[0])) {
-            return Promise.all(arguments[0].map((entity: TEntity) => this.update(entity, arguments[1])));
+            return await this.update(arguments[0], arguments[1]).then((entities) =>
+                Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
+            );
         }
 
         const id = arguments[0].id;
@@ -111,7 +115,9 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async upsert(entities: TEntity[], context?: Context): Promise<TEntity[]>;
     public async upsert(): Promise<TEntity | TEntity[]> {
         if (Array.isArray(arguments[0])) {
-            return Promise.all(arguments[0].map((entity: TEntity) => this.upsert(entity, arguments[1])));
+            return await this.upsert(arguments[0], arguments[1]).then((entities) =>
+                Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
+            );
         }
 
         const id = arguments[0].id;
@@ -124,7 +130,11 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async deleteById(ids: Array<string | number>, context?: Context): Promise<boolean[]>;
     public async deleteById(): Promise<boolean | boolean[]> {
         if (Array.isArray(arguments[0])) {
-            return Promise.all(arguments[0].map((id: string | number) => this.deleteById(id, arguments[1])));
+            return await Promise.all(arguments[0].map((id: string | number) => this.deleteById(id, arguments[1]))).then((results) =>
+                Promise.all(
+                    arguments[0].map((id: string | number) => this._caching.delete(`${this._repository.constructor.name}:${id}`)),
+                ).then(() => results),
+            );
         }
 
         const id = arguments[0];

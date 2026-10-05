@@ -1,22 +1,7 @@
 import { NestedKeyOf, Primitive } from "@mosconautas/types";
+import { Where } from "./where";
 
-export type Bools = "or" | "||" | "and" | "&&" | "not" | "!";
-export type ComparisonOperator =
-    | "="
-    | "=="
-    | "!="
-    | "<="
-    | "<"
-    | ">"
-    | ">="
-    | "in"
-    | "match"
-    | "is-null"
-    | "contains"
-    | "intersects"
-    | "between";
-
-export type Predicate<TEntity> = Array<[NestedKeyOf<TEntity>, ComparisonOperator, any] | Bools>;
+export type Predicate<TEntity> = Array<Where<TEntity>>;
 export type Sort<TEntity> = Array<NestedKeyOf<TEntity> | [NestedKeyOf<TEntity>, "asc" | "desc"]>;
 export type MatchKeysAndValues<T> = { [key in NestedKeyOf<T>]?: Primitive | Date };
 
