@@ -77,9 +77,11 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async insert(entities: TEntity[], context?: Context): Promise<TEntity[]>;
     public async insert(): Promise<TEntity | TEntity[]> {
         if (Array.isArray(arguments[0])) {
-            return await this.insert(arguments[0], arguments[1]).then((entities) =>
-                Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
-            );
+            return await this._repository.insert
+                .call<any, any[], any>(this._repository, ...arguments)
+                .then((entities: any[]) =>
+                    Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
+                );
         }
 
         const id = arguments[0].id;
@@ -92,9 +94,11 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async update(entities: TEntity[], context?: Context): Promise<TEntity[]>;
     public async update(): Promise<TEntity | TEntity[]> {
         if (Array.isArray(arguments[0])) {
-            return await this.update(arguments[0], arguments[1]).then((entities) =>
-                Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
-            );
+            return await this._repository.update
+                .call<any, any[], any>(this._repository, ...arguments)
+                .then((entities: any[]) =>
+                    Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
+                );
         }
 
         const id = arguments[0].id;
@@ -115,9 +119,11 @@ export class RepositoryCaching<TEntity extends object, TSchema extends object = 
     public async upsert(entities: TEntity[], context?: Context): Promise<TEntity[]>;
     public async upsert(): Promise<TEntity | TEntity[]> {
         if (Array.isArray(arguments[0])) {
-            return await this.upsert(arguments[0], arguments[1]).then((entities) =>
-                Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
-            );
+            return await this._repository.upsert
+                .call<any, any[], any>(this._repository, ...arguments)
+                .then((entities: any[]) =>
+                    Promise.all(entities.map((entity: any) => this._caching.set(`${this._repository.constructor.name}:${entity.id}`, entity))).then(() => entities),
+                );
         }
 
         const id = arguments[0].id;

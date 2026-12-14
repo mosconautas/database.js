@@ -1,6 +1,6 @@
 {
     "name": "@mosconautas/database",
-    "version": "0.0.1-alpha.7",
+    "version": "0.0.1-alpha.18",
     "main": "src/index.ts",
     "types": "src/index.ts",
     "keywords": [],
